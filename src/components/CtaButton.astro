@@ -11,7 +11,7 @@ const { href, label } = Astro.props;
 
 <style>
   .cta-button {
-    color: var(--off-white);
+    color: var(--header-fg);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -24,9 +24,9 @@ const { href, label } = Astro.props;
 
   .cta-button:hover,
   .cta-button:focus-visible {
-    color: var(--off-black);
-    background: var(--off-white);
-    border: 1px solid var(--off-white);
+    color: var(--header-fg-inverse);
+    background: var(--header-fg);
+    border: 1px solid var(--header-fg);
   }
 
   @media screen and (max-width: 960px) {

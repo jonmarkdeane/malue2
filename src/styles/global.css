@@ -67,6 +67,15 @@ main, footer {
   padding: var(--pad);
 }
 
+/* Pages without a hero: one gap under the header, not main's plus .wrapper's */
+.site-header:not(.site-header--with-hero) + main {
+  padding-top: min(48px, var(--pad));
+}
+
+.site-header:not(.site-header--with-hero) + main > .wrapper:first-child {
+  padding-top: 0;
+}
+
 main > section {
   width: 100%;
 }
@@ -77,9 +86,11 @@ main > section + section {
 
 .wrapper {
   box-sizing: border-box;
-  width: 100%;
+  /* Extends 20px past main each side, so text lines up with the logo
+     while grey blocks keep their inner padding */
+  width: calc(100% + 40px);
   padding: 50px 20px;
-  margin: 0 auto;
+  margin: 0 -20px;
 }
 
 @media screen and (max-width: 980px) {
