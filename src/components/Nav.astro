@@ -139,10 +139,6 @@ import CtaButton from './CtaButton.astro';
     color: var(--header-fg);
   }
 
-  .nav-group[open] .nav-summary::after {
-    transform: translateY(1px) rotate(180deg);
-  }
-
   .nav-summary::-webkit-details-marker {
     display: none;
   }
@@ -150,21 +146,20 @@ import CtaButton from './CtaButton.astro';
   .submenu-panel {
     position: absolute;
     top: calc(100% + 10px);
-    left: 0;
+    right: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
     padding: 14px 16px;
-    background: white;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 16px;
-    box-shadow: 0 22px 45px rgba(15, 23, 42, 0.12);
+    background: rgba(37, 37, 37, 0.75); /* --off-black, see-through for the blur */
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(250, 250, 250, 0.25);
     opacity: 0;
     pointer-events: none;
-    transform: translateY(8px);
     transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
+      opacity 0.5s ease,
+      visibility 0.5s;
     min-width: 270px;
   }
 
@@ -179,18 +174,30 @@ import CtaButton from './CtaButton.astro';
   .nav-group[open] .submenu-panel {
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(0);
+  }
+
+  /* A closed <details> hides its content at once, which would cut off the fade out.
+     Keep it rendered on desktop and hide the panel with visibility instead. */
+  @media screen and (min-width: 961px) {
+    .nav-group::details-content {
+      content-visibility: visible;
+    }
+
+    .nav-group:not([open]) .submenu-panel {
+      visibility: hidden;
+    }
   }
 
   .dropdown-link {
     text-decoration: none;
-    color: #475569;
+    color: var(--off-white);
     font-size: 0.95rem;
     padding: 8px 0;
   }
 
   .dropdown-link:hover,
   .dropdown-link:focus-visible {
+    color: var(--brand-cta);
     text-decoration: none;
   }
 
@@ -322,14 +329,13 @@ import CtaButton from './CtaButton.astro';
 
     .submenu-panel {
       position: static;
-      transform: none;
       min-width: 0;
       gap: 0;
       padding: 0 0 14px 16px;
       border: 0;
-      border-radius: 0;
-      box-shadow: none;
       background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
 
     .submenu-panel::before {
@@ -358,6 +364,7 @@ import CtaButton from './CtaButton.astro';
   @media (prefers-reduced-motion: reduce) {
     .nav-menu,
     .nav-scrim,
+    .submenu-panel,
     .nav-summary::after {
       transition: none !important;
     }
