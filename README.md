@@ -1,43 +1,76 @@
-# Astro Starter Kit: Minimal
+# Malue website
+
+The marketing site for [Malue](https://jonmarkdeane.github.io/malue2/), which is building a decision intelligence and adoption support platform for healthcare.
+
+It is a static site built with [Astro](https://astro.build), with no UI framework or CSS library.
+
+> **Status:** in design. Most page copy and some images are placeholders, and pages are marked `noindex` so search engines leave them out.
+
+## Getting started
+
+You need Node 22.12 or later.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The site is served from a sub-path, so open <http://localhost:4321/malue2/>, not the root.
 
-## 🚀 Project Structure
+| Command           | What it does                            |
+| :---------------- | :-------------------------------------- |
+| `npm run dev`     | Starts the dev server                   |
+| `npm run build`   | Builds the site to `dist/`              |
+| `npm run preview` | Serves the built site, to check locally |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages, using [this workflow](.github/workflows/astroy.yml).
+
+The address is set by `site` and `base` in [astro.config.mjs](astro.config.mjs). Update both if the site moves to its own domain.
+
+## Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/       Images and logos; page heroes are in assets/heroes/
+├── components/   Header, navigation, hero, footer, buttons and content blocks
+├── layouts/      Layout.astro for designed pages, standard-md.astro for Markdown
+├── pages/        One file per page
+└── styles/       global.css: colours, spacing and base styles
+public/           Favicons and robots.txt, copied as they are
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Pages
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Page                                        | File                               |
+| :------------------------------------------ | :--------------------------------- |
+| Home                                        | `index.astro`                      |
+| About, What we do, How we work, Investors   | `about.astro`, `what-we-do.astro`, `how-we-work.astro`, `investors.astro` |
+| Contact                                     | `contact.astro`                    |
+| Legal notice, Privacy notice                | `legal.md`, `privacy.md`           |
+| Page not found                              | `404.astro`                        |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Working on the site
 
-## 🧞 Commands
+**Colours and spacing** are CSS variables at the top of [global.css](src/styles/global.css). `--nav-bg` colours the navigation and footer, `--hero-bg` the hero on secondary pages, and `--pad` sets the page margins.
 
-All commands are run from the root of the project, from a terminal:
+**Heroes** are set through `Layout`:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```astro
+<Layout
+  title="About"
+  showHero={true}
+  heroTitle="About"
+  heroStandfirst="A short introduction."
+  heroImage={hero}
+>
+```
 
-## 👀 Want to learn more?
+This gives the split hero used on secondary pages. The homepage adds `heroSize="full"` for the full-screen version, which doesn't show a standfirst.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+**Links** should be relative, such as `./about`. A `<base>` tag in the page head points them at the right sub-path. It also means a bare `#section` link goes to the homepage, so include the page: `./about#our-values`.
+
+**Navigation** links are listed in [Nav.astro](src/components/Nav.astro). Submenu links point to section `id`s, so update both together.
+
+**Accessibility** is checked as the design develops. Give each page one `h1`, use `alt=""` for decorative images, and make sure everything works with a keyboard.
