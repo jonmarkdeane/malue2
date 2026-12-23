@@ -56,12 +56,14 @@ const isFull = showHero && heroSize === "full";
     )
   }
   <div class="page-top">
-    <div class="header-wrapper">
-      <a class="logo" href="./">
-        <Logo role="img" aria-label="Malue logo" />
-      </a>
+    <div class="nav-bar">
+      <div class="header-wrapper">
+        <a class="logo" href="./">
+          <Logo role="img" aria-label="Malue logo" />
+        </a>
 
-      <Nav />
+        <Nav />
+      </div>
     </div>
     <div class="hero-area">
       {showHero && heroTitle && heroImage && <Hero title={heroTitle} standfirst={heroStandfirst} image={heroImage} size={heroSize} />}
@@ -124,8 +126,14 @@ const isFull = showHero && heroSize === "full";
     padding: min(32px, var(--pad)) var(--pad);
   }
 
-  .site-header--with-hero .header-wrapper {
+  .nav-bar {
+    background: var(--nav-bg);
     z-index: 1; /* dropdowns open over the hero */
+  }
+
+  /* Homepage: the nav sits straight on the hero image */
+  .site-header--full .nav-bar {
+    background: transparent;
   }
 
   .site-header--full .header-wrapper {

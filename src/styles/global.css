@@ -7,6 +7,8 @@
   --off-black: #252525;
   --off-grey: #ededed;
   --dark-bg: #252525;
+  --nav-bg: #010814;
+  --hero-bg: #354156; /* secondary page heroes: --nav-bg, lighter */
   --text-primary: #0f172a;
   --brand-secondary: #334155;
   --brand-accent: #245ca6;
@@ -54,6 +56,13 @@ body {
       align-items: center;
     align-content: center;
     justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Short pages: push the footer to the bottom of the screen */
+body > footer {
+  margin-top: auto;
 }
 
 main, footer {
