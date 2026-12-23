@@ -12,7 +12,11 @@ interface Props {
   newsHref?: string;
   showHero?: boolean;
   heroTitle?: string;
+  /** Intro line under the title; compact heroes only */
+  heroStandfirst?: string;
   heroImage?: ImageMetadata;
+  /** "full" fills the screen (homepage); "compact" is a short banner */
+  heroSize?: "full" | "compact";
 }
 
 const {
@@ -23,7 +27,9 @@ const {
   newsHref,
   showHero = false,
   heroTitle,
+  heroStandfirst,
   heroImage,
+  heroSize = "compact",
 } = Astro.props;
 ---
 
@@ -38,7 +44,9 @@ const {
       newsHref={newsHref}
       showHero={showHero}
       heroTitle={heroTitle}
+      heroStandfirst={heroStandfirst}
       heroImage={heroImage}
+      heroSize={heroSize}
     />
     <main id="start">
         <slot />

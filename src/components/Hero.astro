@@ -1,26 +1,46 @@
 ---
+import { Image } from "astro:assets";
+
 interface Props {
   title: string;
+  /** Compact only: intro line under the title */
+  standfirst?: string;
+  /** Compact only: the full hero's image is drawn behind the nav by Header */
+  image?: ImageMetadata;
+  size?: "full" | "compact";
 }
 
-const { title } = Astro.props;
+const { title, standfirst, image, size = "full" } = Astro.props;
 ---
 
-<section class="home-hero">
-  <div class="home-hero-content">
-    <h1>{title}</h1>
-    <div class="scroll">
-      <a href={`${Astro.url.pathname}#start`} class="skip-link" aria-label="Scroll to content">
-        <!-- <p>Scroll to learn more</p> -->
-        <span class="scroll-arrow">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 4v16M5 13l7 7 7-7" />
-          </svg>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
+{
+  size === "compact" ? (
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-hero-text">
+          <h1>{title}</h1>
+          {standfirst && <p class="standfirst">{standfirst}</p>}
+        </div>
+        {image && <Image class="page-hero-image" src={image} alt="" loading="eager" />}
+      </div>
+    </section>
+  ) : (
+    <section class="home-hero">
+      <div class="home-hero-content">
+        <h1>{title}</h1>
+        <div class="scroll">
+          <a href={`${Astro.url.pathname}#start`} class="skip-link" aria-label="Scroll to content">
+            <span class="scroll-arrow">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v16M5 13l7 7 7-7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <style>
   .home-hero {
@@ -52,6 +72,68 @@ const { title } = Astro.props;
     font-weight: 600;
     line-height: 1.09;
   }
+
+  /* Secondary pages: text on the left, image from the centre to the right-hand edge */
+  .page-hero {
+    border-top: 1px solid rgba(250, 250, 250, 0.14);
+  }
+
+  .page-hero-content {
+    position: relative; /* contains the image */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: clamp(340px, 32vw, 520px);
+    color: var(--off-white);
+  }
+
+  .page-hero-text {
+    /* The left padding keeps the text in line with the logo on wide screens */
+    padding: min(60px, var(--pad)) min(60px, var(--pad)) min(60px, var(--pad))
+      calc(max(0px, (200% - var(--site-max-width)) / 2) + var(--pad));
+  }
+
+  .page-hero h1 {
+    max-width: none;
+    margin-top: -0.12em; /* trims the space above the capitals */
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+  }
+
+  .standfirst {
+    max-width: 38ch;
+    margin: 20px 0 0;
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .page-hero-image {
+    position: absolute;
+    inset: 0 0 0 50%;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%; /* keeps faces in the crop */
+  }
+
+  @media screen and (max-width: 768px) {
+    .page-hero-content {
+      display: block;
+      min-height: 0;
+    }
+
+    .page-hero-text {
+      padding: min(60px, var(--pad)) var(--pad) 28px;
+    }
+
+    .page-hero-image {
+      position: static;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
   .scroll {
     flex-grow: 1;
     display: flex;

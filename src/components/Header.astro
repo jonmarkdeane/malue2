@@ -11,7 +11,11 @@ interface Props {
   newsHref?: string;
   showHero?: boolean;
   heroTitle?: string;
+  /** Intro line under the title; compact heroes only */
+  heroStandfirst?: string;
   heroImage?: ImageMetadata;
+  /** "full" fills the screen (homepage); "compact" is a short banner */
+  heroSize?: "full" | "compact";
 }
 
 const {
@@ -21,13 +25,17 @@ const {
   newsHref,
   showHero = false,
   heroTitle,
+  heroStandfirst,
   heroImage,
+  heroSize = "compact",
 } = Astro.props;
+
+const isFull = showHero && heroSize === "full";
 ---
 
-<header class:list={["site-header", { "site-header--with-hero": showHero }]}>
+<header class:list={["site-header", { "site-header--with-hero": showHero, "site-header--full": isFull }]}>
   {
-    showHero && (
+    isFull && (
       <Image
         class="home-hero-image"
         src={heroImage!}
@@ -56,13 +64,16 @@ const {
       <Nav />
     </div>
     <div class="hero-area">
-      {showHero && heroTitle && heroImage && <Hero title={heroTitle} />}
+      {showHero && heroTitle && heroImage && <Hero title={heroTitle} standfirst={heroStandfirst} image={heroImage} size={heroSize} />}
     </div>
   </div>
 </header>
 
 <style>
   .site-header--with-hero {
+    position: relative; /* contains the hero image */
+  }
+  .site-header--full {
     height: 100svh;
   }
   .site-header {
@@ -114,8 +125,11 @@ const {
   }
 
   .site-header--with-hero .header-wrapper {
+    z-index: 1; /* dropdowns open over the hero */
+  }
+
+  .site-header--full .header-wrapper {
     padding-block: var(--pad);
-    z-index: 1;
   }
 
   .logo {
