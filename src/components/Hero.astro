@@ -10,10 +10,14 @@ const { title } = Astro.props;
   <div class="home-hero-content">
     <h1>{title}</h1>
     <div class="scroll">
-      <a href="#start" class="skip-link">
+      <a href={`${Astro.url.pathname}#start`} class="skip-link" aria-label="Scroll to content">
         <!-- <p>Scroll to learn more</p> -->
-        <span class="scroll-arrow" aria-hidden="true">🡇</span></a
-      >
+        <span class="scroll-arrow">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v16M5 13l7 7 7-7" />
+          </svg>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -87,8 +91,6 @@ const { title } = Astro.props;
     place-items: center;
     border-radius: 50%;
     background: rgba(250, 250, 250, 0.05);
-    font-size: 3.5rem;
-    line-height: 1;
     animation: scroll-pulse 2.4s ease-in-out infinite;
   }
 

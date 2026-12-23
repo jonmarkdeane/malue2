@@ -67,6 +67,14 @@ main, footer {
   padding: var(--pad);
 }
 
+main > section {
+  width: 100%;
+}
+
+main > section + section {
+  margin-top: var(--pad);
+}
+
 .wrapper {
   box-sizing: border-box;
   width: 100%;
