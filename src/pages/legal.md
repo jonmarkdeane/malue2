@@ -9,7 +9,7 @@ date: "14 Aug 2026"
 
 ### Information about Malue
 
-This website is operated by Malue Ltd, a company registered in England and Wales under company number 13449975, with its registered office at 6 Queen Street, Leeds, West Yorkshire, LS1 2TW. You can contact us by email at info@malue.co.uk.
+This website is operated by Malue Ltd, a company registered in England and Wales under company number 13449975, with its registered office at 3 Warners Mill, Silks Way, Braintree, Essex, CM7 3GB, United Kingdom. You can contact us by email at info@malue.co.uk.
 
 ### Development-stage information
 

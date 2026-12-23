@@ -15,7 +15,7 @@ Malue Ltd (“Malue”, “we”, “us” or “our”) is developing technolog
 
 For personal information collected through this website, Malue Ltd is the data controller. 
 
-Registered office: 6 Queen Street, Leeds, West Yorkshire, LS1 2TW, United Kingdom 
+Registered office: 3 Warners Mill, Silks Way, Braintree, Essex, CM7 3GB, United Kingdom 
 
 Company number: 13449975 
 
