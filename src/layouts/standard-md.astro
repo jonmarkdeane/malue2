@@ -2,17 +2,18 @@
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Head from "@components/Head.astro";
-import ContactBug from "@components/ContactBug.astro";
+import SkipLink from "@components/SkipLink.astro";
 const { frontmatter } = Astro.props
 import "@styles/global.css";
 ---
 
 <!doctype html>
 <html lang="en">
-  <Head />
+  <Head title={frontmatter.title} />
   <body>
+    <SkipLink />
     <Header />
-    <main>
+    <main id="start" tabindex="-1">
       <div class="wrapper">
         <section class="content">
           <slot />
@@ -21,16 +22,16 @@ import "@styles/global.css";
     </main>
 
     <Footer />
-
-    <ContactBug />
   </body>
 </html>
 
 
 <style>
   .content {
-    h3 {
+    h2 {
       margin: 40px 0 20px;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.6vw, 1.75rem);
   }
 }
 </style>

@@ -1,6 +1,7 @@
 ---
 export interface Props {
-  appearance?: "primary" | "secondary";
+  /** "back" is dark and square, with a back arrow before the label */
+  appearance?: "primary" | "secondary" | "back";
   href?: string;
   type?: "button" | "submit" | "reset";
   target?: string;
@@ -84,6 +85,29 @@ const buttonClass = `button button--${appearance} ${className}`.trim();
     background: #ffffff;
     border: 1px solid rgba(15, 23, 42, 0.12);
     color: #0f172a;
+  }
+
+  .button--back {
+    background: var(--nav-bg);
+    border-radius: 0;
+    color: var(--off-white);
+  }
+
+  .button--back:hover,
+  .button--back:focus-visible {
+    background: var(--hero-bg);
+  }
+
+  .button--back::before {
+    content: '←';
+    content: '←' / ''; /* not read out by screen readers */
+    margin-right: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+
+  .button--back:hover::before,
+  .button--back:focus-visible::before {
+    transform: translateX(-2px);
   }
 
   .button:disabled {

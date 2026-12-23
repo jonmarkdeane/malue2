@@ -50,6 +50,7 @@ import logoWhite from "@assets/malue-logo-temp.svg";
 <style>
   .site-footer {
     width: 100%;
+    padding-top: min(32px, var(--pad)); /* same as the header */
     border-top: 1px solid rgba(15, 23, 42, 0.08);
     background: var(--nav-bg);
     color: var(--off-white);
@@ -59,7 +60,8 @@ import logoWhite from "@assets/malue-logo-temp.svg";
   }
 
   .footer-inner {
-    width: min(100%, var(--site-max-width));
+    /* The header's max width includes its side padding, so take it off here to line up */
+    width: min(100%, calc(var(--site-max-width) - 2 * var(--pad)));
     display: flex;
     justify-content: space-between;
     gap: 32px;
@@ -119,12 +121,12 @@ import logoWhite from "@assets/malue-logo-temp.svg";
 
   .footer-links a:hover,
   .footer-links a:focus-visible {
-    color: #1058ff;
+    color: var(--brand-cta);
   }
 
   @media screen and (max-width: 768px) {
     .footer-inner {
-      padding: 24px 18px;
+      padding: 0 0 24px;
       flex-direction: column;
     }
 

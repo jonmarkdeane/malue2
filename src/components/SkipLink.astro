@@ -1,0 +1,35 @@
+---
+// Full path needed: <base> would send a bare "#start" to the homepage
+---
+
+<a class="skip-to-content" href={`${Astro.url.pathname}#start`}>Skip to content</a>
+
+<script>
+  // The 404 page is served at any address, so its href can't be relied on: move focus directly
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest?.(".skip-to-content")) return;
+    const main = document.getElementById("start");
+    if (!main) return;
+    event.preventDefault();
+    main.focus();
+    main.scrollIntoView();
+  }, { capture: true }); // before ClientRouter treats it as a page change
+</script>
+
+<style>
+  .skip-to-content {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 40;
+    padding: 12px 18px;
+    background: var(--off-white);
+    color: var(--nav-bg);
+    font-weight: 600;
+    transform: translateY(calc(-100% - 16px));
+  }
+
+  .skip-to-content:focus {
+    transform: none;
+  }
+</style>

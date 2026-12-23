@@ -13,6 +13,7 @@ export interface Props {
   imageAlt?: string;
   linkText?: string;
   linkURL?: string;
+  linkAppearance?: "primary" | "secondary" | "back";
 }
 
 const {
@@ -20,10 +21,11 @@ const {
   textMarkdown,
   alignBody = "left",
   alignText = "left",
-  imageAlt = "Image alt text",
+  imageAlt = "",
   imageSrc,
   linkText,
   linkURL,
+  linkAppearance = "primary",
 } = Astro.props as Props;
 ---
 
@@ -34,7 +36,7 @@ const {
       {
         linkText && (
           <div class="block-link">
-            <Button href={linkURL} appearance="primary">
+            <Button href={linkURL} appearance={linkAppearance}>
               {linkText}
             </Button>
           </div>

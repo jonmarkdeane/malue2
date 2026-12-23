@@ -37,9 +37,17 @@
 *::after {
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
+
+/* Focused by the skip link, not something to outline */
+main:focus {
+  outline: none;
+}
+
 html,
 body {
   box-sizing: border-box;
@@ -49,7 +57,7 @@ body {
 
 body {
   font-family: var(--font-outfit), Outfit, Arial, sans-serif;
-  background: var(--off-white);
+  background: var(--off-grey);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
@@ -113,11 +121,8 @@ main > section + section {
   }
 }
 
+/* Alternate blocks stand out; the rest blend into the page background */
 .wrapper:nth-child(even) {
-  background: var(--off-grey);
-}
-
-.wrapper:nth-child(odd) {
   background: var(--off-white);
 }
 
@@ -139,6 +144,7 @@ main > section + section {
   text-align: right;
 }
 
+main h1,
 h2 {
   text-wrap: balance;
   font-weight: 700;
@@ -218,9 +224,15 @@ p:last-child {
 @media screen and (max-width: 640px) {
   .content table,
   .table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+    font-size: 0.9rem;
+    hyphens: auto;
+  }
+
+  .content th,
+  .content td,
+  .table th,
+  .table td {
+    padding: 10px;
   }
 }
 

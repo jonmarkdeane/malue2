@@ -2,6 +2,7 @@
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Head from "@components/Head.astro";
+import SkipLink from "@components/SkipLink.astro";
 import "@styles/global.css";
 
 interface Props {
@@ -37,6 +38,7 @@ const {
 <html lang="en">
   <Head title={title} />
   <body>
+    <SkipLink />
     <Header
       showNewsStrip={showNewsStrip}
       newsMessage={newsMessage}
@@ -48,7 +50,7 @@ const {
       heroImage={heroImage}
       heroSize={heroSize}
     />
-    <main id="start">
+    <main id="start" tabindex="-1">
         <slot />
     </main>
 
