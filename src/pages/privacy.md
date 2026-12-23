@@ -2,12 +2,12 @@
 layout: ../layouts/standard-md.astro
 title: "Privacy Policy"
 author: "Malue Ltd"
-date: "14 Aug 2026"
+date: "23 Dec 2026"
 ---
 
 ## Privacy Notice
 
-**Last updated: 14 August 2026**
+**Last updated: 23 December 2026**
 
 ### 1. Who we are 
 
