@@ -47,17 +47,25 @@ body {
 
 body {
   font-family: var(--font-outfit), Outfit, Arial, sans-serif;
-  background:var(--off-white);
+  background: var(--off-white);
   color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+      align-items: center;
+    align-content: center;
+    justify-content: space-between;
 }
 
-/* main,
-header {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0;
-} */
+main, footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+  width: min(100%, var(--site-max-width));
+
+  padding: var(--pad);
+}
 
 .wrapper {
   box-sizing: border-box;
@@ -98,7 +106,6 @@ header {
   text-align: right;
 }
 
-
 h2 {
   text-wrap: balance;
   font-weight: 500;
@@ -125,13 +132,13 @@ h3 {
   gap: 20px;
   margin: 0 auto;
 }
- p {
+p {
   margin: 0 0 18px;
   line-height: 1.3;
   text-align: inherit;
 }
 
- p:last-child {
+p:last-child {
   margin: 0 0 0;
 }
 
