@@ -14,6 +14,9 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: "Outfit",
       cssVariable: "--font-outfit",
+      weights: ["100 900"], // variable font: every weight in one file
+      styles: ["normal"],
+      subsets: ["latin"],
     },
   ],
 

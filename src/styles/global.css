@@ -142,14 +142,14 @@ main > section + section {
 main h1,
 h2 {
   text-wrap: balance;
-  font-weight: 700;
-  font-size: clamp(2rem, 3vw, 2.8rem);
-  line-height: 1;
+  font-weight: 300;
+  font-size: clamp(2.25rem, 3.75vw, 3.375rem);
+  line-height: 1.05;
   margin: 0 0 25px;
 }
 
 h2 strong {
-  font-weight: 600;
+  font-weight: inherit; /* picked out by colour alone */
   color: var(--brand-accent);
 }
 
