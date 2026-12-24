@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 
 interface Props {
   title: string;
+  /** Compact only: small label above the title */
+  eyebrow?: string;
   /** Compact only: intro line under the title */
   standfirst?: string;
   /** Compact only: the full hero's image is drawn behind the nav by Header */
@@ -10,7 +12,7 @@ interface Props {
   size?: "full" | "compact";
 }
 
-const { title, standfirst, image, size = "full" } = Astro.props;
+const { title, eyebrow, standfirst, image, size = "full" } = Astro.props;
 ---
 
 {
@@ -18,6 +20,7 @@ const { title, standfirst, image, size = "full" } = Astro.props;
     <section class="page-hero">
       <div class="page-hero-content">
         <div class="page-hero-text">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
           <h1>{title}</h1>
           {standfirst && <p class="standfirst">{standfirst}</p>}
         </div>
@@ -108,7 +111,16 @@ const { title, standfirst, image, size = "full" } = Astro.props;
   .page-hero h1 {
     max-width: none;
     margin-top: -0.12em; /* trims the space above the capitals */
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: clamp(2.25rem, 3.5vw, 3.125rem);
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    margin: 0 0 20px;
+    color: var(--brand-cta);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
   }
 
   .standfirst {
@@ -155,15 +167,38 @@ const { title, standfirst, image, size = "full" } = Astro.props;
     color: var(--off-white);
   }
 
+  /* Phones: title and arrow share one row. The title is sized to the space
+     left beside the arrow, so it stays on two lines however narrow the screen */
   @media screen and (max-width: 640px) {
-	.home-hero-content {
-	  flex-direction: column;
-	  align-items: left;
-	  gap: 24px;
-	}
-	.scroll {
-	  align-self: flex-start;
-	}
+    .home-hero {
+      --arrow: 48px;
+      --arrow-gap: 12px;
+    }
+
+    .home-hero-content {
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--arrow-gap);
+    }
+
+    .home-hero h1 {
+      font-size: min(3.5rem, calc((100vw - 2 * var(--pad) - var(--arrow) - var(--arrow-gap)) / 8.5));
+    }
+
+    .scroll {
+      flex: none;
+      align-self: center;
+    }
+
+    .home-hero .scroll-arrow {
+      width: var(--arrow);
+      height: var(--arrow);
+    }
+
+    .scroll-arrow svg {
+      width: 26px;
+      height: 26px;
+    }
   }
 
   .scroll a {

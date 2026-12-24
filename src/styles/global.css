@@ -87,6 +87,17 @@ main, footer {
   padding: var(--pad);
 }
 
+/* main fills the screen so the lines between sections can too;
+   what's inside it keeps to the site width */
+main {
+  width: 100%;
+  padding-inline: 0;
+}
+
+main > :not(section) {
+  max-width: calc(min(100%, var(--site-max-width)) - 2 * var(--pad));
+}
+
 /* Pages without a hero: a smaller gap above and below the content */
 .site-header:not(.site-header--with-hero) + main {
   padding-block: min(48px, var(--pad));
@@ -99,22 +110,15 @@ main, footer {
 
 main > section {
   width: 100%;
+  /* In line with the logo */
+  padding-inline: calc(max(0px, (100% - var(--site-max-width)) / 2) + var(--pad));
 }
 
 /* Sections are separated by a thin line, with --section-gap either side */
 main > section + section {
-  position: relative; /* contains the line */
   margin-top: var(--section-gap);
   padding-top: var(--section-gap);
-}
-
-main > section + section::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  /* Paints out to the screen edges without causing sideways scrolling */
-  border-image: linear-gradient(var(--rule), var(--rule)) fill 0 / 0 / 0 100vw;
+  border-top: 1px solid var(--rule); /* a real border stays the same thickness at any screen scaling */
 }
 
 /* section {

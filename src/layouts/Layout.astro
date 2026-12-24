@@ -13,6 +13,8 @@ interface Props {
   newsHref?: string;
   showHero?: boolean;
   heroTitle?: string;
+  /** Small label above the title; compact heroes only */
+  heroEyebrow?: string;
   /** Intro line under the title; compact heroes only */
   heroStandfirst?: string;
   heroImage?: ImageMetadata;
@@ -28,6 +30,7 @@ const {
   newsHref,
   showHero = false,
   heroTitle,
+  heroEyebrow,
   heroStandfirst,
   heroImage,
   heroSize = "compact",
@@ -46,6 +49,7 @@ const {
       newsHref={newsHref}
       showHero={showHero}
       heroTitle={heroTitle}
+      heroEyebrow={heroEyebrow}
       heroStandfirst={heroStandfirst}
       heroImage={heroImage}
       heroSize={heroSize}

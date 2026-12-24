@@ -11,6 +11,8 @@ interface Props {
   newsHref?: string;
   showHero?: boolean;
   heroTitle?: string;
+  /** Small label above the title; compact heroes only */
+  heroEyebrow?: string;
   /** Intro line under the title; compact heroes only */
   heroStandfirst?: string;
   heroImage?: ImageMetadata;
@@ -25,6 +27,7 @@ const {
   newsHref,
   showHero = false,
   heroTitle,
+  heroEyebrow,
   heroStandfirst,
   heroImage,
   heroSize = "compact",
@@ -66,7 +69,7 @@ const isFull = showHero && heroSize === "full";
       </div>
     </div>
     <div class="hero-area">
-      {showHero && heroTitle && heroImage && <Hero title={heroTitle} standfirst={heroStandfirst} image={heroImage} size={heroSize} />}
+      {showHero && heroTitle && heroImage && <Hero title={heroTitle} eyebrow={heroEyebrow} standfirst={heroStandfirst} image={heroImage} size={heroSize} />}
     </div>
   </div>
 </header>
