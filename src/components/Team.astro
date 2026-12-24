@@ -1,0 +1,31 @@
+---
+/**
+ * Titled grid of team members. Put any number of TeamCards inside:
+ *
+ *   <Team id="management-team" title="Management Team">
+ *     <TeamCard name="…" position="…" bio="…" photo={photo} />
+ *   </Team>
+ */
+import Section from "./Section.astro";
+
+interface Props {
+  title: string;
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<Section id={id} title={title}>
+  <div class="team-grid">
+    <slot />
+  </div>
+</Section>
+
+<style>
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: 24px;
+  }
+</style>

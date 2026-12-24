@@ -18,11 +18,14 @@
   --site-max-width: 1280px;
   --news-strip-height: 40px;
   --pad: 80px;
+  --section-gap: 50px; /* above and below the line between sections */
+  --rule: rgba(15, 23, 42, 0.2);
 }
 
 @media screen and (max-width: 980px) {
   :root {
     --pad: 40px;
+    --section-gap: 40px;
   }
 }
 
@@ -84,46 +87,34 @@ main, footer {
   padding: var(--pad);
 }
 
-/* Pages without a hero: one equal gap above and below the content,
-   not main's plus .wrapper's */
+/* Pages without a hero: a smaller gap above and below the content */
 .site-header:not(.site-header--with-hero) + main {
   padding-block: min(48px, var(--pad));
 }
 
-.site-header:not(.site-header--with-hero) + main > .wrapper:first-child {
-  padding-top: 0;
-}
-
-.site-header:not(.site-header--with-hero) + main > .wrapper:last-child {
-  padding-bottom: 0;
+/* First section under a hero: main's padding is the gap, topped up to 40px on mobile */
+.site-header--with-hero + main > section:first-child {
+  padding-top: max(0px, 40px - var(--pad));
 }
 
 main > section {
   width: 100%;
 }
 
+/* Sections are separated by a thin line, with --section-gap either side */
 main > section + section {
-  margin-top: var(--pad);
+  position: relative; /* contains the line */
+  margin-top: var(--section-gap);
+  padding-top: var(--section-gap);
 }
 
-.wrapper {
-  box-sizing: border-box;
-  /* Extends 20px past main each side, so text lines up with the logo
-     while grey blocks keep their inner padding */
-  width: calc(100% + 40px);
-  padding: 50px 20px;
-  margin: 0 -20px;
-}
-
-@media screen and (max-width: 980px) {
-  .wrapper {
-    padding: 40px 20px;
-  }
-}
-
-/* Alternate blocks stand out; the rest blend into the page background */
-.wrapper:nth-child(even) {
-  background: var(--off-white);
+main > section + section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  /* Paints out to the screen edges without causing sideways scrolling */
+  border-image: linear-gradient(var(--rule), var(--rule)) fill 0 / 0 / 0 100vw;
 }
 
 /* section {

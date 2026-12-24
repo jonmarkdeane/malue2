@@ -1,0 +1,22 @@
+---
+/**
+ * A page section: optional title, then whatever you put inside.
+ * The spacing and the line between sections come from global.css.
+ *
+ *   <Section id="our-values" title="Our values">
+ *     <p>…</p>
+ *   </Section>
+ */
+interface Props {
+  title?: string;
+  /** Lets menu links jump here, e.g. ./about#our-values */
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section id={id}>
+  {title && <h2>{title}</h2>}
+  <slot />
+</section>

@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Section from "@components/Section.astro";
 import hero from "@assets/heroes/malue-how-hero.png";
 ---
 
@@ -11,13 +12,11 @@ import hero from "@assets/heroes/malue-how-hero.png";
   heroStandfirst="Adopting something new in healthcare takes more than a good idea. See who we support and how it works in the real world."
   heroImage={hero}
 >
-  <section id="who-malue-supports">
-    <h2>Who Malue supports</h2>
+  <Section id="who-malue-supports" title="Who Malue supports">
     <p>Placeholder copy.</p>
-  </section>
+  </Section>
 
-  <section id="in-the-real-world">
-    <h2>In the real world</h2>
+  <Section id="in-the-real-world" title="In the real world">
     <p>Placeholder copy.</p>
-  </section>
+  </Section>
 </Layout>

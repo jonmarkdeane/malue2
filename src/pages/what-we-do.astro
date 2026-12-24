@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import Section from "@components/Section.astro";
 import hero from "@assets/heroes/malue-what-hero.png";
 ---
 
@@ -11,18 +12,15 @@ import hero from "@assets/heroes/malue-what-hero.png";
   heroStandfirst="We put adoption support at the centre of our platform. Explore our services and the outcomes they are designed to achieve."
   heroImage={hero}
 >
-  <section id="overview">
-    <h2>Overview</h2>
+  <Section id="overview" title="Overview">
     <p>Placeholder copy.</p>
-  </section>
+  </Section>
 
-  <section id="services">
-    <h2>Services</h2>
+  <Section id="services" title="Services">
     <p>Placeholder copy.</p>
-  </section>
+  </Section>
 
-  <section id="outcomes">
-    <h2>Outcomes</h2>
+  <Section id="outcomes" title="Outcomes">
     <p>Placeholder copy.</p>
-  </section>
+  </Section>
 </Layout>

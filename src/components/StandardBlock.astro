@@ -1,14 +1,21 @@
 ---
-import { marked } from "marked";
+/**
+ * Copy beside an optional image. Write the copy between the tags:
+ *
+ *   <StandardBlock id="our-values" imageSrc={photo}>
+ *     <h2>Our <strong>values</strong></h2>
+ *     <p>…</p>
+ *   </StandardBlock>
+ */
 import { Image } from "astro:assets";
 import Button from "@components/Button.astro";
+import Section from "@components/Section.astro";
 import pholder from "@assets/background.svg";
 
 export interface Props {
-    sectionID?: string;
+  id?: string;
   alignBody?: string;
   alignText?: string;
-  textMarkdown: string;
   imageSrc?: any;
   imageAlt?: string;
   linkText?: string;
@@ -17,8 +24,7 @@ export interface Props {
 }
 
 const {
-    sectionID,
-  textMarkdown,
+  id,
   alignBody = "left",
   alignText = "left",
   imageAlt = "",
@@ -29,10 +35,12 @@ const {
 } = Astro.props as Props;
 ---
 
-<div id={sectionID} class="wrapper">
-  <section class={`standard-block alignbody-${alignBody}`}>
+<Section id={id}>
+  <div class={`standard-block alignbody-${alignBody}`}>
     <div class={`block-copy aligntext-${alignText}`}>
-      <div class="block-text" set:html={String(marked.parse(textMarkdown))} />
+      <div class="block-text">
+        <slot />
+      </div>
       {
         linkText && (
           <div class="block-link">
@@ -50,8 +58,8 @@ const {
         </div>
       )
     }
-  </section>
-</div>
+  </div>
+</Section>
 
 <style>
   .standard-block {
