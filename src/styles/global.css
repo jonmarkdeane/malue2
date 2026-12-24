@@ -12,7 +12,7 @@
   --text-primary: #0f172a;
   --brand-secondary: #334155;
   --brand-accent: #245ca6;
-  --brand-cta: #f29966;
+  --brand-accent-light: #92bdf6; /* the accent, for text on dark backgrounds */
   --brand-dark: #310e0e;
   --delivered: #59c500;
   --site-max-width: 1280px;
