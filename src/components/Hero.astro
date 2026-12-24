@@ -21,7 +21,19 @@ const { title, standfirst, image, size = "full" } = Astro.props;
           <h1>{title}</h1>
           {standfirst && <p class="standfirst">{standfirst}</p>}
         </div>
-        {image && <Image class="page-hero-image" src={image} alt="" loading="eager" />}
+        {
+          image && (
+            <Image
+              class="page-hero-image"
+              src={image}
+              alt=""
+              loading="eager"
+              width={Math.min(image.width, 1920)}
+              widths={[640, 960, 1440, 1920].filter((w) => w <= image.width)}
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          )
+        }
       </div>
     </section>
   ) : (
