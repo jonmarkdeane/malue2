@@ -1,12 +1,11 @@
 ---
-import { Image } from "astro:assets";
-import logoWhite from "@assets/malue-logo-temp.svg";
+import Logo from "./Logo.astro";
 ---
 
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <Image class="footer-logo" src={logoWhite} alt="Malue" />
+      <Logo class="footer-logo" alt="Malue" />
       <p class="footer-copy">
         Building an incentivised decision intelligence and adoption support
         ecosystem that turns collective experience into measurable improvement.
@@ -95,7 +94,7 @@ import logoWhite from "@assets/malue-logo-temp.svg";
     margin: 0;
   }
 
-  .footer-logo {
+  .footer-brand :global(.footer-logo) {
     display: block;
     width: 150px;
     height: auto;

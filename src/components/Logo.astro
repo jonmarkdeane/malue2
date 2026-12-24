@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+// An image, not the SVG: Chrome and Edge draw small SVG shapes with rough edges
+// when graphics acceleration is on. Made from malue-logo-temp.svg at 4x; if that
+// file changes, export it again.
+import logo from "@assets/malue-logo-temp.png";
+
+interface Props {
+  alt: string;
+  class?: string;
+}
+
+const { alt, class: className } = Astro.props;
+---
+
+<Image class={className} src={logo} alt={alt} width={183} densities={[1, 2, 3, 4]} format="png" loading="eager" />

@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Logo from "../assets/malue-logo-temp.svg";
+import Logo from "./Logo.astro";
 import Nav from "./Nav.astro";
 import Hero from "./Hero.astro";
 
@@ -62,7 +62,7 @@ const isFull = showHero && heroSize === "full";
     <div class="nav-bar">
       <div class="header-wrapper">
         <a class="logo" href="./">
-          <Logo role="img" aria-label="Malue logo" />
+          <Logo alt="Malue logo" />
         </a>
 
         <Nav />
@@ -149,18 +149,14 @@ const isFull = showHero && heroSize === "full";
     text-decoration: none;
   }
 
-  .logo :global(svg) {
+  .logo :global(img) {
     display: block;
     width: auto;
     height: 50px;
   }
 
-  .logo :global(path) {
-    fill: currentColor;
-  }
-
   @media screen and (max-width: 768px) {
-    .logo :global(svg) {
+    .logo :global(img) {
       height: 40px;
     }
   }
