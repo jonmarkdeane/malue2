@@ -17,15 +17,30 @@ const { title, id } = Astro.props;
 ---
 
 <Section id={id} title={title}>
-  <div class="team-grid">
-    <slot />
+  <div class="team">
+    <div class="team-grid">
+      <slot />
+    </div>
   </div>
 </Section>
 
 <style>
+  .team {
+    container-type: inline-size;
+  }
+
+  /* At most three across, so five people split 3 and 2, never 4 and 1.
+     Fewer when cards would be narrower than 200px */
   .team-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(200px, (100% - 50px) / 3)), 1fr));
     gap: 24px;
+  }
+
+  /* Room for all five in one row: 5 x 200px plus gaps */
+  @container (min-width: 1096px) {
+    .team-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
   }
 </style>

@@ -17,22 +17,9 @@
   --delivered: #59c500;
   --site-max-width: 1280px;
   --news-strip-height: 40px;
-  --pad: 80px;
-  --section-gap: 50px; /* above and below the line between sections */
+  --pad: clamp(20px, 6.8vw - 7px, 80px); /* page edge: 20px on phones, growing to 80px at full width */
+  --section-gap: clamp(40px, 1.5vw + 28px, 50px); /* above and below the line between sections */
   --rule: rgba(15, 23, 42, 0.2);
-}
-
-@media screen and (max-width: 980px) {
-  :root {
-    --pad: 40px;
-    --section-gap: 40px;
-  }
-}
-
-@media screen and (max-width: 640px) {
-  :root {
-    --pad: 20px;
-  }
 }
 
 *,
@@ -216,18 +203,27 @@ p:last-child {
   background: #f8fafc;
 }
 
+/* Phones: equal columns, with text and padding scaled so long words still fit */
 @media screen and (max-width: 640px) {
   .content table,
   .table {
-    font-size: 0.9rem;
+    table-layout: fixed;
+    font-size: clamp(0.75rem, 1.1vw + 0.53rem, 0.9rem);
     hyphens: auto;
+    overflow-wrap: break-word;
   }
 
   .content th,
   .content td,
   .table th,
   .table td {
-    padding: 10px;
+    padding: 10px clamp(4px, 1.5vw, 10px);
+  }
+
+  .content thead th,
+  .table thead th {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
   }
 }
 

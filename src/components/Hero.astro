@@ -67,13 +67,17 @@ const { title, eyebrow, standfirst, image, size = "full" } = Astro.props;
     padding: 0 0 var(--pad);
     overflow: hidden;
     isolation: isolate;
+    container-type: inline-size; /* cqi below = 1% of this width */
+    --arrow: clamp(48px, 10cqi, 90px);
+    --arrow-gap: clamp(12px, 2.5cqi, 24px);
   }
 
   .home-hero-content {
     height: 100%;
     position: relative;
     display: flex;
-    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--arrow-gap);
     width: min(100%, var(--site-max-width));
     padding: 0 var(--pad);
     color: var(--off-white);
@@ -81,9 +85,12 @@ const { title, eyebrow, standfirst, image, size = "full" } = Astro.props;
 
   h1 {
 	display: flex;
-    max-width: 18ch;
     margin: 0;
-    font-size: clamp(3.5rem, 8vw, 100px);
+    /* Fills the space beside the arrow, so the title keeps to two lines at any width */
+    font-size: min(
+      100px,
+      calc((min(100cqi, var(--site-max-width)) - 2 * var(--pad) - var(--arrow) - var(--arrow-gap)) / 8.8)
+    );
     font-weight: 600;
     line-height: 1.09;
   }
@@ -104,12 +111,11 @@ const { title, eyebrow, standfirst, image, size = "full" } = Astro.props;
 
   .page-hero-text {
     /* The left padding keeps the text in line with the logo on wide screens */
-    padding: min(60px, var(--pad)) min(60px, var(--pad)) min(60px, var(--pad))
+    padding: min(60px, var(--pad)) min(32px, var(--pad)) min(60px, var(--pad))
       calc(max(0px, (200% - var(--site-max-width)) / 2) + var(--pad));
   }
 
   .page-hero h1 {
-    max-width: none;
     margin-top: -0.12em; /* trims the space above the capitals */
     font-size: clamp(2.125rem, 3.35vw, 3rem);
     text-wrap: balance;
@@ -160,45 +166,10 @@ const { title, eyebrow, standfirst, image, size = "full" } = Astro.props;
   }
 
   .scroll {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
+    flex: none;
     align-self: flex-end;
+    margin-bottom: max(0px, 14px - 1cqi); /* centres it on the smaller title */
     color: var(--off-white);
-  }
-
-  /* Phones: title and arrow share one row. The title is sized to the space
-     left beside the arrow, so it stays on two lines however narrow the screen */
-  @media screen and (max-width: 640px) {
-    .home-hero {
-      --arrow: 48px;
-      --arrow-gap: 12px;
-    }
-
-    .home-hero-content {
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--arrow-gap);
-    }
-
-    .home-hero h1 {
-      font-size: min(3.5rem, calc((100vw - 2 * var(--pad) - var(--arrow) - var(--arrow-gap)) / 8.8));
-    }
-
-    .scroll {
-      flex: none;
-      align-self: center;
-    }
-
-    .home-hero .scroll-arrow {
-      width: var(--arrow);
-      height: var(--arrow);
-    }
-
-    .scroll-arrow svg {
-      width: 26px;
-      height: 26px;
-    }
   }
 
   .scroll a {
@@ -215,13 +186,17 @@ const { title, eyebrow, standfirst, image, size = "full" } = Astro.props;
 
   .scroll-arrow {
     display: grid;
-    width: 90px;
-    height: 90px;
-    flex: 0 0 130px;
+    width: var(--arrow);
+    height: var(--arrow);
     place-items: center;
     border-radius: 50%;
     background: rgba(250, 250, 250, 0.05);
     animation: scroll-pulse 2.4s ease-in-out infinite;
+  }
+
+  .scroll-arrow svg {
+    width: 50%;
+    height: 50%;
   }
 
   @keyframes scroll-pulse {

@@ -57,7 +57,7 @@ import Logo from "./Logo.astro";
 <style>
   .site-footer {
     width: 100%;
-    padding-top: min(32px, var(--pad)); /* same as the header */
+    padding-block: min(32px, var(--pad)) max(44px, var(--pad)); /* top matches the header */
     border-top: 1px solid rgba(15, 23, 42, 0.08);
     background: var(--nav-bg);
     color: var(--off-white);
@@ -77,7 +77,8 @@ import Logo from "./Logo.astro";
   }
 
   .footer-brand {
-    max-width: 60%;
+    flex: 1 1 420px; /* the links drop below when they no longer fit beside this */
+    max-width: 670px;
   }
 
   .footer-addresses {
@@ -108,7 +109,7 @@ import Logo from "./Logo.astro";
 
   .footer-links {
     display: flex;
-    gap: 44px;
+    gap: clamp(24px, 4vw, 44px);
     flex-wrap: wrap;
   }
 
@@ -131,18 +132,4 @@ import Logo from "./Logo.astro";
     color: var(--brand-accent-light);
   }
 
-  @media screen and (max-width: 768px) {
-    .footer-inner {
-      padding: 0 0 24px;
-      flex-direction: column;
-    }
-
-    .footer-brand {
-      max-width: 100%;
-    }
-
-    .footer-links {
-      gap: 24px;
-    }
-  }
 </style>
